@@ -14,6 +14,7 @@ export function setupSocketAPI(http) {
     socket.on('disconnect', (socket) => {
       logger.info(`Socket disconnected [id: ${socket.id}]`)
     })
+    
     socket.on('chat-set-topic', (topic) => {
       if (socket.myTopic === topic) return
       if (socket.myTopic) {

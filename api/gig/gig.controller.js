@@ -39,21 +39,25 @@ export async function addGig(req, res) {
   const { loggedinUser, body } = req
 
   const gigToSave = {
-    title: body.title,
-    description: body.description,
-    price: body.price,
+    likes: getRandomInt(1,100) || 0,
+    clicks: getRandomInt(1,100) || 0,
+    orders: getRandomInt(1,50) || 0,
+    cancellations: getRandomInt(0,100) || 0,
+    title: body.title || '',
+    description: body.description || '',
+    price: body.price || 0,
     about: body.about || makeLorem(200),
     owner: {
       _id: loggedinUser._id,
-      fullName: loggedinUser.fullName,
+      fullName: loggedinUser.fullName || 'None',
       imgUrl: loggedinUser.imgUrl || '',
-      level: 'Top Rated',
-      rate: getRandomInt(3, 5),
+      level: 'Level 1',
+      rate: getRandomInt(3, 5) || 1,
     },
     likedByUsers: [],
     imgUrls: [
       body.imgUrl ||
-        'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795425035/36f2c80749eb69bc80aca7bb9c76b41f8dc589cc.webp',
+      'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795425035/36f2c80749eb69bc80aca7bb9c76b41f8dc589cc.webp',
       'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp',
       'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp',
     ],
