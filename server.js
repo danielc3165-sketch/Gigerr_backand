@@ -55,9 +55,9 @@ app.use('/api/order', orderRoutes)
 // it will still serve the index.html file
 // and allow vue/react-router to take it from there
 
-// app.get('/*all', (req, res) => {
-//   res.sendFile(path.resolve('public/index.html'))
-// })
+app.get('/*all', (req, res) => {
+  res.sendFile(path.resolve('public/index.html'))
+})
 
 import { logger } from './services/logger.service.js'
 
