@@ -2,12 +2,14 @@ import { ObjectId } from 'mongodb'
 
 import { dbService } from '../../services/db.service.js'
 import { logger } from '../../services/logger.service.js'
+import { asyncLocalStorage } from '../../services/als.service.js'
 
 export const orderService = {
   query,
   getById,
   add,
   update,
+  remove,
 }
 
 async function query(loggedinUser) {
@@ -88,4 +90,34 @@ async function update(order) {
     logger.error(`cannot update order ${order._id}`, err)
     throw err
   }
+}
+
+async function remove(orderId) {
+  const { loggedinUser } = asyncLocalStorage.getStore()
+  const { _id: ownerId, isAdmin } = loggedinUser
+
+  try {
+    const criteria = _buildIdCriteria(orderId)
+
+    if (!isAdmin) criteria['owner._id'] = ownerId
+
+    const collection = await dbService.getCollection('order')
+    const res = await collection.deleteOne(criteria)
+
+    if (res.deletedCount === 0) throw new Error('Not your order')
+
+    return orderId
+  } catch (err) {
+    logger.error(`cannot remove gig ${orderId}`, err)
+    throw err
+  }
+}
+
+function _buildIdCriteria(id) {
+  const _id =
+    ObjectId.isValid(id) && id.length === 24
+      ? ObjectId.createFromHexString(id)
+      : id
+
+  return { _id }
 }

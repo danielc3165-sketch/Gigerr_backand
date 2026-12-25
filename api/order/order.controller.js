@@ -75,3 +75,15 @@ export async function updateOrder(req, res) {
     res.status(400).send({ err: 'Failed to update order' })
   }
 }
+
+export async function removeOrder(req, res){
+     try {
+    const orderId = req.params.id
+    const removedId = await orderService.remove(orderId)
+
+    res.send(removedId)
+  } catch (err) {
+    logger.error('Failed to remove order', err)
+    res.status(400).send({ err: 'Failed to remove order'})
+  }
+}

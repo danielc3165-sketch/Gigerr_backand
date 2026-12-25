@@ -8,6 +8,7 @@ import {
   getOrderById,
   addOrder,
   updateOrder,
+  removeOrder,
 } from './order.controller.js'
 
 const router = express.Router()
@@ -16,5 +17,6 @@ router.get('/', log, requireAuth, getOrders)
 router.get('/:id', log, requireAuth, getOrderById)
 router.post('/', log, requireAuth, addOrder)
 router.put('/:id', requireAuth, updateOrder)
+router.delete('/:id', requireAuth, removeOrder)
 
 export const orderRoutes = router
