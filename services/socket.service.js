@@ -15,6 +15,12 @@ export function setupSocketAPI(http) {
       logger.info(`Socket disconnected [id: ${socket.id}]`)
     })
     
+    socket.on('send-order', (socket) => {
+      //console.log('O', socket)
+      logger.info(`Socket disconnected [id: ${socket.id}]`)
+      gIo.emit('send-order', socket)
+    })
+
     socket.on('chat-set-topic', (topic) => {
       if (socket.myTopic === topic) return
       if (socket.myTopic) {
